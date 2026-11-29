@@ -1,5 +1,6 @@
 import { graphql, http, HttpResponse } from "msw";
 import { destinos } from "../data/destinos.js";
+import { appBaseUrl } from "../utils/appConfig.js";
 
 const opciones = {
   santiago: {
@@ -253,7 +254,7 @@ const opciones = {
 // REST mock: destinos y actividades.
 export const handlers = [
   http.get(
-    new URL(`${import.meta.env.BASE_URL}api/destinos`, location.origin).href,
+    new URL(`${appBaseUrl}api/destinos`, location.origin).href,
     ({ request }) => {
       const url = new URL(request.url);
       const region = url.searchParams.get("region");

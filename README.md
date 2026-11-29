@@ -6,6 +6,7 @@ Web application for the summative activity in Desarrollo Frontend II (PFY2202). 
 
 - React and Vite
 - React Router for page navigation
+- Jest and React Testing Library for unit and component tests
 - Mock REST API with Mock Service Worker for destinations
 - Mock GraphQL API with Apollo Client and Mock Service Worker for flights and hotels
 
@@ -22,6 +23,15 @@ npm run dev
 ```
 
 The MSW service worker is included in `public/`. It intercepts `/api/destinos` and `/graphql` requests made by the browser. No separate API server is required.
+
+## Run the tests
+
+```bash
+npm test
+npm run test:coverage
+```
+
+The tests use React Testing Library to exercise the interface and Mock Service Worker to intercept both the REST and GraphQL integrations. The coverage command enforces at least 50% for statements, functions, and lines.
 
 ## Project structure
 

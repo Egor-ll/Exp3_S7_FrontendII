@@ -1,7 +1,9 @@
+import { appBaseUrl } from "../utils/appConfig.js";
+
 // Acceso a destinos por la API REST simulada.
 export async function getDestinos(region) {
   const url = new URL(
-    import.meta.env.BASE_URL + "api/destinos",
+    appBaseUrl + "api/destinos",
     window.location.origin,
   );
   if (region && region !== "Todos") url.searchParams.set("region", region);
