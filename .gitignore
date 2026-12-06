@@ -4,3 +4,7 @@ coverage/
 .idea/
 .DS_Store
 .env*
+
+# Cypress artifacts
+cypress/screenshots/
+cypress/videos/

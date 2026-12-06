@@ -15,7 +15,7 @@ module.exports = {
     "!src/test/**",
   ],
   coverageThreshold: {
-    global: { statements: 50, functions: 50, lines: 50 },
+    global: { statements: 60, functions: 60, lines: 60 },
   },
   clearMocks: true,
   forceExit: true,

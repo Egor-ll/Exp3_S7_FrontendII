@@ -1,54 +1,64 @@
-# Rumbo - travel planning
+# Rumbo — planificación de viajes
 
-Web application for the summative activity in Desarrollo Frontend II (PFY2202). Explore destinations and compare mock flight and hotel options when planning a trip.
+Aplicación web para la actividad de Desarrollo Frontend II (PFY2202). Permite explorar destinos y comparar opciones simuladas de vuelos y hoteles para planificar un viaje.
 
-## Technologies
+## Tecnologías
 
-- React and Vite
-- React Router for page navigation
-- Jest and React Testing Library for unit and component tests
-- Mock REST API with Mock Service Worker for destinations
-- Mock GraphQL API with Apollo Client and Mock Service Worker for flights and hotels
+- React y Vite
+- React Router para la navegación
+- Jest y React Testing Library para pruebas unitarias y de integración
+- Mock Service Worker (MSW) para simular las integraciones REST y GraphQL
+- Cypress para pruebas end-to-end (E2E)
+- ESLint para revisar la calidad y consistencia del código
 
-## Requirements
+## Requisitos
 
-- Node.js 20 or newer
+- Node.js 24 o superior
 - npm
 
-## Run locally
+## Ejecutar localmente
 
 ```bash
 npm install
 npm run dev
 ```
 
-The MSW service worker is included in `public/`. It intercepts `/api/destinos` and `/graphql` requests made by the browser. No separate API server is required.
+MSW está incluido en `public/` e intercepta las solicitudes a `/api/destinos` y `/graphql`. No se necesita un servidor backend independiente.
 
-## Run the tests
+## Revisiones de calidad
 
 ```bash
+npm run lint
 npm test
 npm run test:coverage
+npm run test:e2e
 ```
 
-The tests use React Testing Library to exercise the interface and Mock Service Worker to intercept both the REST and GraphQL integrations. The coverage command enforces at least 50% for statements, functions, and lines.
+La cobertura global mínima está configurada en 60% para sentencias, funciones y líneas. La cobertura actual supera el 90% en esos tres indicadores. Cypress ejecuta cuatro recorridos de usuario contra el servidor local y las respuestas simuladas por MSW. Si Cypress no encuentra su ejecutable después de instalar las dependencias, ejecútalo una vez con `npm run cypress:install`.
 
-## Project structure
+Para abrir Cypress de forma interactiva, inicia la aplicación con `npm run dev` y ejecuta `npm run cypress:open` en otra terminal.
+
+## Estructura del proyecto
 
 ```text
 src/
-  components/   Reusable interface components
-  contexts/     Shared trip selection state
-  data/         Destination catalog
-  mocks/        REST and GraphQL mock handlers
-  pages/        Home, destinations, details, and trip summary
-  services/     REST access, Apollo client, and GraphQL queries
-  styles/       Global and responsive styles
-  utils/        Date, price, and image formatting
-  App.jsx       Routes and main composition
-  main.jsx      React, Apollo, and MSW initialization
+  components/   Componentes reutilizables de la interfaz
+  contexts/     Estado compartido de selección del viaje
+  data/         Catálogo de destinos
+  mocks/        Respuestas simuladas REST y GraphQL
+  pages/        Inicio, destinos, detalles y resumen del viaje
+  services/     Acceso REST, Apollo Client y consultas GraphQL
+  styles/       Estilos globales y adaptables
+  test/         Configuración de Jest, RTL y MSW
+  utils/        Formato de fechas, precios e imágenes
+  App.jsx       Rutas y composición principal
+  main.jsx      Inicialización de React, Apollo y MSW
+cypress/
+  e2e/          Recorridos de usuario end-to-end
 ```
 
-## GitHub Pages
+## Publicar en GitHub Pages
 
-This project is prepared for the repository `Egor-ll/Exp2_S5_Frontend_II`. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys the site when changes are pushed to the `main` branch. In the repository, open **Settings > Pages** and select **GitHub Actions** as the deployment source. After the workflow completes, use the published URL shown in the workflow deployment.
+El proyecto está preparado para el repositorio `Egor-ll/Exp3_S7_FrontendII`. Durante la compilación en GitHub Actions, Vite configura la ruta base del repositorio y crea `dist/404.html` para permitir la navegación directa a las rutas de la aplicación.
+
+El workflow de `.github/workflows/deploy.yml` ejecuta ESLint, la cobertura de Jest, las pruebas E2E de Cypress y la compilación antes de publicar el contenido de `dist`. En GitHub, selecciona **Settings > Pages** y establece **GitHub Actions** como origen de compilación y publicación. Al subir cambios a `main`, GitHub Actions ejecutará el workflow y mostrará la URL cuando termine la publicación.

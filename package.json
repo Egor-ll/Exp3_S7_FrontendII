@@ -4,11 +4,16 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1",
     "build": "vite build && node scripts/copy-404.js",
     "preview": "vite preview",
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
-    "test:coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage"
+    "test:coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage",
+    "lint": "eslint .",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "test:e2e": "start-server-and-test dev http://127.0.0.1:5173 cypress:run",
+    "cypress:install": "cypress install"
   },
   "dependencies": {
     "@apollo/client": "^3.13.8",
@@ -21,14 +26,19 @@
     "@babel/core": "^8.1.4",
     "@babel/preset-env": "^8.1.4",
     "@babel/preset-react": "^8.0.1",
+    "@eslint/js": "^10.0.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
     "@vitejs/plugin-react": "^4.5.1",
     "babel-jest": "^30.5.2",
+    "cypress": "^16.5.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "msw": "^2.10.2",
+    "start-server-and-test": "^3.0.13",
     "vite": "^6.3.5"
   },
   "msw": {
