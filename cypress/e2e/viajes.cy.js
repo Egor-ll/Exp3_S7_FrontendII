@@ -1,5 +1,5 @@
 describe("Rumbo · flujos de viaje", () => {
-  const basePath = Cypress.env("basePath") || "";
+  const basePath = Cypress.expose("basePath") || "";
   const visitar = (ruta = "/") => cy.visit(`${basePath}${ruta}`);
 
   it("explora destinos y filtra por región", () => {
